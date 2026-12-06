@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sarah ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #16002e, #6a0572, #c2185b);
+    background-size: 300% 300%;
+    animation: gradient 8s ease infinite;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 48px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ff80ab;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ffd6e7;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+    margin: 25px;
+}
+
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+button {
+    background: linear-gradient(45deg, #ff4081, #ff80ab);
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff80ab;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.message {
+    direction: rtl;
+    text-align: right;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 22px;
+    line-height: 2.1;
+    font-size: 19px;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+}
+
+.message h2 {
+    text-align: center;
+    color: #ffd1e3;
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 25px;
+    color: #ffc1dd;
+    font-size: 23px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#ending {
+    display: none;
+    font-size: 25px;
+    margin-top: 25px;
+    color: #ffe0ed;
+    animation: appear 2s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="welcome">
+        <h1>Happy Birthday Sarah 🎂</h1>
+        <p class="subtitle">
+            Today is your special day... ❤️
+            <br>
+            And I have something for you!
+        </p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <button onclick="openGift()">Open Your Surprise ✨</button>
+    </div>
+
+    <div id="surprise">
+
+        <h1>Happy Birthday, My Dear ❤️</h1>
+
+        <div class="message">
+
+            <h2>إلى سارة ❤️</h2>
+
+            كل سنة وانتي طيبة يا ساره، وعقبال مليون سنة يارب ❤️
+
+            الكلام الي هقوله طالع من قلبي، انتي بجد طيبة واحن قلب شوفته في حياتي.
+
+            ربنا يصبر ويقويكي، ويارب تنجحي وأشوفك حاجة كبيرة يارب، وميحرمنيش منك أبداً.
+
+            في الفترة الي احنا كنا بنتكلم فيها كنت أسعد واحد في الدنيا، وشوفت فيكي كل حاجة حلوة.
+
+            آه ممكن شوية تناكة 😂❤️ بس بتبقي على طبيعتك، ودي أحلى حاجة فيكي.
+
+            وواثق فيكي إنك هتنجحي في حياتك.
+
+            يمكن ملهوش لازمة الكلام عشان مش كفاية، بس الي أقدر عليه عقبال ما نشوف بعض إن شاء الله ❤️
+
+            <div class="signature">
+                You Deserve All The Happiness ❤️
+            </div>
+
+        </div>
+
+        <div id="ending">
+            <p>One Last Thing...</p>
+            <h2>I Hope Your Dreams Come True ✨</h2>
+            <p>Never Stop Smiling, Sarah ❤️</p>
+        </div>
+
+        <button onclick="showEnding()" style="margin-top:25px;">
+            One More Surprise 💝
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openGift() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+
+    for(let i = 0; i < 60; i++) {
+        setTimeout(createHeart, i * 70);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const emojis = ["❤️","💖","💕","✨","💗","🌸","💝"];
+    heart.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (3 + Math.random()*4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+function showEnding() {
+    document.getElementById("ending").style.display = "block";
+
+    for(let i = 0; i < 80; i++) {
+        setTimeout(createHeart, i * 50);
+    }
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
